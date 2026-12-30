@@ -1,1 +1,831 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Old Book Sell | Team Voyager</title>
+
+    <style>
+        /* Global styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #047857;
+            --primary-dark: #065f46;
+            --background: #f5f7f6;
+            --white: #ffffff;
+            --text: #172b24;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 23px;
+            font-weight: 750;
+            letter-spacing: -0.8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+        }
+
+        .university {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 28px 24px;
+        }
+
+        /* Hero banner */
+        .hero {
+            background: linear-gradient(120deg, #064e3b, #047857);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            width: 300px;
+            height: 300px;
+            border: 50px solid rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            position: absolute;
+            right: -70px;
+            top: -130px;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: "";
+            width: 180px;
+            height: 180px;
+            border: 35px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            position: absolute;
+            right: 180px;
+            bottom: -170px;
+            pointer-events: none;
+        }
+
+        .hero small {
+            color: #a7f3d0;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            letter-spacing: -1.3px;
+            line-height: 1.2;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #d1fae5;
+            font-size: 15px;
+            max-width: 550px;
+        }
+
+        /* Main layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.025);
+        }
+
+        h2 {
+            font-size: 21px;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        /* Book posting form */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .required {
+            color: var(--danger);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text);
+            background: white;
+            border: 1px solid #d6dfdb;
+            border-radius: 9px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.1);
+        }
+
+        #courseCode {
+            text-transform: uppercase;
+        }
+
+        #courseCode::placeholder {
+            text-transform: none;
+        }
+
+        /* Buttons */
+        button {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(0.96);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #34d399;
+            outline-offset: 3px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 13px;
+            font-size: 15px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Feedback messages from add.js */
+        #message {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            animation: fadeIn 0.25s ease;
+        }
+
+        #message:empty {
+            display: none;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        /* Help section */
+        .help-text {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0fdf4;
+            border: 1px solid #dcfce7;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #166534;
+        }
+
+        .help-text strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .help-text ul {
+            padding-left: 17px;
+        }
+
+        .help-text li {
+            margin-bottom: 4px;
+        }
+
+        /* Search */
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .search-wrapper svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--muted);
+        }
+
+        #searchInput {
+            padding: 13px 14px 13px 44px;
+            background: #f8faf9;
+        }
+
+        #searchInput:focus {
+            background: white;
+        }
+
+        /* Book list generated by list.js */
+        #bookList {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .book-card {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            overflow-wrap: anywhere;
+            transition: all 0.25s ease;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .book-card:hover {
+            border-color: #a7d8c5;
+            box-shadow: 0 6px 20px rgba(4, 120, 87, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .book-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .course-code {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .book-card h3 {
+            font-size: 17px;
+            font-weight: 650;
+            line-height: 1.4;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .book-price {
+            font-size: 25px;
+            font-weight: 750;
+            color: var(--primary);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Available and Sold badges */
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+        }
+
+        .status::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+        }
+
+        .available {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .sold {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .book-card:has(.sold) {
+            background: #fafafa;
+        }
+
+        .book-card:has(.sold) .book-price {
+            color: #64748b;
+        }
+
+        /* Actions generated by list.js */
+        .book-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            margin-top: auto;
+        }
+
+        .book-actions button {
+            padding: 8px 10px;
+            font-size: 12px;
+            flex-grow: 1;
+        }
+
+        .edit-btn {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .edit-btn:hover:not(:disabled) {
+            background: #dbeafe;
+        }
+
+        .delete-btn {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+        }
+
+        .sold-btn {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .sold-btn:hover:not(:disabled) {
+            background: #d1fae5;
+        }
+
+        /* Empty listing and search results */
+        .empty-state {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 250px;
+            text-align: center;
+            padding: 40px 20px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #fafcfb;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .empty-state::before {
+            content: "";
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background-color: #e6f4ee;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        footer strong {
+            color: var(--primary);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tablet responsiveness */
+        @media (max-width: 1000px) {
+            .main-grid {
+                grid-template-columns: 300px minmax(0, 1fr);
+            }
+
+            #bookList {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 720px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .container {
+                padding: 18px 15px;
+            }
+
+            .navbar {
+                padding: 15px;
+            }
+
+            .hero {
+                padding: 28px 22px;
+                margin-bottom: 18px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .university {
+                display: none;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            input {
+                font-size: 16px;
+            }
+
+            .book-actions button {
+                padding: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+
+                <div class="logo-icon">
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="M12 7v14"/>
+
+                        <path d="M3 4h5a4 4 0 0 1 4 4
+                                 4 4 0 0 1 4-4h5v15h-5
+                                 a4 4 0 0 0-4 2
+                                 4 4 0 0 0-4-2H3z"/>
+                    </svg>
+                </div>
+
+                <div>Old Book <span>Sell</span></div>
+            </div>
+
+            <div class="university">
+                Southeast University · Student Marketplace
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero banner -->
+        <section class="hero">
+
+            <small>STUDENT BOOK MARKETPLACE</small>
+
+            <h1>
+                Good books deserve
+                <br>
+                a second semester.
+            </h1>
+
+            <p>
+                Find affordable academic books or give your
+                old textbooks a new home.
+            </p>
+
+        </section>
+
+        <div class="main-grid">
+
+            <!-- Part 3.1: Book posting form -->
+            <section class="panel">
+
+                <h2>Post a Book</h2>
+
+                <p class="subtitle">
+                    Enter your book details to create a listing.
+                </p>
+
+                <form id="bookForm" novalidate>
+
+                    <!-- Book name -->
+                    <div class="form-group">
+
+                        <label for="bookName">
+                            Book Name
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="bookName"
+                            name="bookName"
+                            placeholder="e.g. Introduction to Algorithms"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Course code -->
+                    <div class="form-group">
+
+                        <label for="courseCode">
+                            Course Code
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="courseCode"
+                            name="courseCode"
+                            placeholder="e.g. CSE474"
+                            maxlength="30"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Selling price -->
+                    <div class="form-group">
+
+                        <label for="price">
+                            Selling Price (৳)
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="price"
+                            name="price"
+                            placeholder="e.g. 350"
+                            min="0.01"
+                            step="any"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Submit button -->
+                    <button type="submit" class="btn-primary">
+                        + Post Book
+                    </button>
+
+                    <!-- Success and error messages from add.js -->
+                    <div
+                        id="message"
+                        role="status"
+                        aria-live="polite">
+                    </div>
+
+                </form>
+
+                <!-- User help text -->
+                <div class="help-text">
+
+                    <strong>Quick Guide</strong>
+
+                    <ul>
+                        <li>Enter the book name and course code.</li>
+                        <li>Set a selling price greater than ৳0.</li>
+                        <li>Only post academic books.</li>
+                        <li>Update the price when necessary.</li>
+                        <li>Mark your book as Sold after selling it.</li>
+                        <li>Sold book prices cannot be changed.</li>
+                    </ul>
+
+                </div>
+
+            </section>
+
+            <!-- Part 3.2: Book listing and search -->
+            <section class="panel">
+
+                <h2>Browse Books</h2>
+
+                <p class="subtitle">
+                    Find books by name or course code.
+                </p>
+
+                <!-- Live search -->
+                <div class="search-wrapper">
+
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        aria-hidden="true">
+
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+
+                    </svg>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by book name or course code..."
+                        aria-label="Search by book name or course code"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <!--
+                    Book cards are generated by list.js.
+
+                    Part 3.3 actions handled by change.js:
+                    editPrice(id)
+                    deleteBook(id)
+                    markSold(id)
+                -->
+
+                <div id="bookList" aria-live="polite"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            &copy; 2026 Old Book Sell · Developed by
+            <strong>Team Voyager</strong>
+        </p>
+
+        <p>CSE474 · Southeast University</p>
+
+    </footer>
+
+    <!-- Load JavaScript files in dependency order -->
+    <script src="change.js"></script>
+    <script src="list.js"></script>
+    <script src="add.js"></script>
+
+</body>
+</html>
